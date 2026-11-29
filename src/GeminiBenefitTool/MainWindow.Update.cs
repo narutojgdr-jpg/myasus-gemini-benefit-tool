@@ -13,7 +13,6 @@ namespace GeminiBenefitTool
             
             if (!File.Exists(batPath))
             {
-                // Tentar na pasta pai (se estiver rodando de bin\)
                 batPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..", "..", "..", "atualizar.bat");
                 batPath = Path.GetFullPath(batPath);
             }
@@ -46,27 +45,6 @@ namespace GeminiBenefitTool
                     "Erro",
                     MessageBoxButton.OK,
                     MessageBoxImage.Error);
-            }
-        }
-
-        private void ClearLogBtn_Click(object sender, RoutedEventArgs e)
-        {
-            LogTextBox.Clear();
-        }
-
-        private void OpenBrowserBtn_Click(object sender, RoutedEventArgs e)
-        {
-            string url = RedeemUrlBox.Text?.Trim();
-            if (!string.IsNullOrWhiteSpace(url))
-            {
-                try
-                {
-                    Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show(this, "Erro ao abrir navegador: " + ex.Message, "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
             }
         }
     }
